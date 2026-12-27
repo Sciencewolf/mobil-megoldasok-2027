@@ -26,12 +26,29 @@ val sampleHabits = listOf(
     Habit(id = 3, name = "Sétálj egyet", isDone = false)
 )
 
-// A képernyő kisebb, újrahasználható komponensekből épül fel.
+// Állapotot tároló rész: itt él a lista, és csak itt változhat meg.
+// Elforgatáskor a lista még visszaáll az eredetire. Ezt az 5. órán a ViewModel oldja meg.
 @Composable
-fun HabitScreen(modifier: Modifier = Modifier) {
-    // Egyetlen helyen tároljuk az állapotot, így a kártyák és az összesítő mindig egyeznek.
+fun HabitTrackerApp(modifier: Modifier = Modifier) {
     var habits by remember { mutableStateOf(sampleHabits) }
 
+    HabitScreen(
+        habits = habits,
+        onToggleHabit = { id -> habits = toggleHabit(habits, id) },
+        onAddHabit = { name -> habits = addHabit(habits, name) },
+        modifier = modifier
+    )
+}
+
+// Állapot nélküli rész: csak megjelenít. Egyirányú adatfolyam:
+// az adat lefelé érkezik (habits), az események felfelé mennek (onToggleHabit, onAddHabit).
+@Composable
+fun HabitScreen(
+    habits: List<Habit>,
+    onToggleHabit: (Int) -> Unit,
+    onAddHabit: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier.padding(16.dp),
         // Egységes, 12 dp-s térköz az elemek között.
@@ -46,14 +63,14 @@ fun HabitScreen(modifier: Modifier = Modifier) {
             doneCount = habits.count { habit -> habit.isDone },
             totalCount = habits.size
         )
-        AddHabitForm(onAdd = { name -> habits = addHabit(habits, name) })
+        AddHabitForm(onAdd = onAddHabit)
         // A LazyColumn görgethető, és csak a képernyőn látható elemeket rajzolja ki.
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // A key alapján a Compose akkor is felismeri az elemet, ha a lista megváltozik.
             items(habits, key = { habit -> habit.id }) { habit ->
                 HabitCard(
                     habit = habit,
-                    onToggle = { habits = toggleHabit(habits, habit.id) }
+                    onToggle = { onToggleHabit(habit.id) }
                 )
             }
         }
@@ -64,6 +81,23 @@ fun HabitScreen(modifier: Modifier = Modifier) {
 @Composable
 fun HabitScreenPreview() {
     HabitTrackerTheme {
-        HabitScreen()
+        HabitScreen(
+            habits = sampleHabits,
+            onToggleHabit = {},
+            onAddHabit = {}
+        )
+    }
+}
+
+// Mivel a HabitScreen állapot nélküli, az üres lista előnézete is egyszerűen elkészíthető.
+@Preview(showBackground = true)
+@Composable
+fun HabitScreenEmptyPreview() {
+    HabitTrackerTheme {
+        HabitScreen(
+            habits = emptyList(),
+            onToggleHabit = {},
+            onAddHabit = {}
+        )
     }
 }

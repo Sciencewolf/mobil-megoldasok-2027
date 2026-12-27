@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import hu.unideb.inf.habittracker.ui.HabitScreen
+import hu.unideb.inf.habittracker.ui.HabitTrackerApp
 import hu.unideb.inf.habittracker.ui.theme.HabitTrackerTheme
 
 // Single Responsibility: az Activity csak elindítja a felületet,
-// a képernyő tartalmáért a HabitScreen felel.
+// a képernyő tartalmáért a HabitTrackerApp felel.
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
             HabitTrackerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     // Az innerPadding miatt a tartalom nem csúszik a rendszersávok alá.
-                    HabitScreen(modifier = Modifier.padding(innerPadding))
+                    HabitTrackerApp(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
