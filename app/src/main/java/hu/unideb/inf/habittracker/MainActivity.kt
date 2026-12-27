@@ -8,13 +8,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import hu.unideb.inf.habittracker.ui.HabitCard
 import hu.unideb.inf.habittracker.ui.theme.HabitTrackerTheme
 
@@ -46,7 +46,11 @@ fun HabitScreen(modifier: Modifier = Modifier) {
         // Egységes, 12 dp-s térköz az elemek között.
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(text = "Szokáskövető", fontSize = 28.sp)
+        // A betűméretet nem kézzel adjuk meg, hanem a Material 3 téma stílusaiból választunk.
+        Text(
+            text = "Szokáskövető",
+            style = MaterialTheme.typography.headlineMedium
+        )
         Text(text = "Szia, $userName!")
         HabitCard(habit = water)
         HabitCard(habit = reading)
