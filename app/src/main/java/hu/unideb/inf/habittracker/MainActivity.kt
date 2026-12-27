@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -11,6 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import hu.unideb.inf.habittracker.ui.theme.HabitTrackerTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,10 +34,18 @@ class MainActivity : ComponentActivity() {
 // A composable függvény a felület egy darabját írja le. A neve nagybetűs főnév.
 @Composable
 fun HabitScreen(modifier: Modifier = Modifier) {
-    Text(
-        text = "Szokáskövető",
-        modifier = modifier
-    )
+    // A val értéke nem változtatható meg. Alapból mindig val-t használunk.
+    val userName = "Anna"
+
+    // A Column egymás alá rendezi az elemeit.
+    Column(modifier = modifier.padding(16.dp)) {
+        Text(text = "Szokáskövető", fontSize = 28.sp)
+        // Szövegsablon: a $ jel után álló változó értéke bekerül a szövegbe.
+        Text(text = "Szia, $userName!")
+        Text(text = "Igyál meg 2 liter vizet")
+        Text(text = "Olvass 20 percet")
+        Text(text = "Sétálj egyet")
+    }
 }
 
 @Preview(showBackground = true)
