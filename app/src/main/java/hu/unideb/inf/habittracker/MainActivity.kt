@@ -20,28 +20,27 @@ class MainActivity : ComponentActivity() {
         setContent {
             HabitTrackerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    // Az innerPadding miatt a tartalom nem csúszik a rendszersávok alá.
+                    HabitScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
     }
 }
 
+// A composable függvény a felület egy darabját írja le. A neve nagybetűs főnév.
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
+fun HabitScreen(modifier: Modifier = Modifier) {
     Text(
-        text = "Hello $name!",
+        text = "Szokáskövető",
         modifier = modifier
     )
 }
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun HabitScreenPreview() {
     HabitTrackerTheme {
-        Greeting("Android")
+        HabitScreen()
     }
 }
