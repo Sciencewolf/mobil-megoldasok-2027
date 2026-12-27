@@ -51,7 +51,6 @@ fun HabitScreen(
 ) {
     Column(
         modifier = modifier.padding(16.dp),
-        // Egységes, 12 dp-s térköz az elemek között.
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(

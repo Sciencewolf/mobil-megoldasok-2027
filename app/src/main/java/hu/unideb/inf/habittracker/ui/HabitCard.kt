@@ -26,7 +26,6 @@ fun HabitCard(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // A színt is a témából vesszük, így sötét módban is olvasható marad.
     val containerColor = if (habit.isDone) {
         MaterialTheme.colorScheme.primaryContainer
     } else {
@@ -37,7 +36,6 @@ fun HabitCard(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = containerColor)
     ) {
-        // A Row egymás mellé rendezi az elemeit.
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically

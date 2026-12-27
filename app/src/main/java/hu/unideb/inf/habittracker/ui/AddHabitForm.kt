@@ -37,7 +37,6 @@ fun AddHabitForm(onAdd: (String) -> Unit, modifier: Modifier = Modifier) {
         )
         Button(
             onClick = {
-                // A trim levágja a név elejéről és végéről a szóközöket.
                 onAdd(name.trim())
                 name = ""
             },

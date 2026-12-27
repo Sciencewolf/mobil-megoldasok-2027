@@ -1,25 +1,15 @@
-# Szokáskövető (HabitTracker)
+# Mobil megoldások 2027
 
-A Mobil megoldások pilot Kotlin csoport mintaprojektje. Egyetlen alkalmazás, amely óráról órára bővül.
+Ez a repó a Debreceni Egyetem Informatikai Karának **Mobil megoldások** tantárgyához készül, a 2026/27-es tanév 2. félévére. A pilot Kotlin csoport gyakorlatainak mintakódját tartalmazza, és a félév során folyamatosan bővül.
+
+A gyakorlatokon Kotlinnal és Jetpack Compose-zal dolgozunk. A cél nem csak a technológia megismerése, hanem az objektumorientált tervezés és a jó architektúra gyakorlása is.
 
 ## Órák
 
-| Óra | Kiinduló állapot | Végállapot | Mi készül el? |
+Az első három óra egy közös alkalmazásra, egy szokáskövetőre épül. Minden lépés külön commit, az órák elejét és végét tag jelöli.
+
+| Óra | Téma | Kezdés | Vége |
 |---|---|---|---|
-| 1. | `ora-01-start` | `ora-01-vege` | Statikus képernyő, Kotlin alapok |
-| 2. | `ora-02-start` | `ora-02-vege` | Újrahasználható kártyák, Material 3 téma |
-| 3. | `ora-03-start` | `ora-03-vege` | Szokások listázása, kipipálása, hozzáadása |
-
-Minden óra az előző végállapotából indul, és minden lépés külön commit.
-
-## Ugrás egy óra állapotára
-
-Lépések listázása: `git log --oneline`
-
-Saját munka indítása az 1. óra elejéről: `git switch -c sajat-ora-01 ora-01-start`
-
-Vissza a legfrissebb állapotra: `git switch main`
-
-## Futtatás
-
-Nyisd meg a `HabitTracker` mappát Android Studióban, várd meg a Gradle-szinkronizálást, majd indítsd el az appot emulátoron vagy telefonon (legalább Android 11).
+| 1. | Kotlin alapok, első Compose képernyő
+| 2. | Újrahasználható komponensek, Material 3
+| 3. | Állapotkezelés, state hoisting, listák
