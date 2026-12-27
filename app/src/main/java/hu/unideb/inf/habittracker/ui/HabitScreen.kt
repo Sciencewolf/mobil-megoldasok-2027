@@ -8,10 +8,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.unideb.inf.habittracker.Habit
+import hu.unideb.inf.habittracker.toggleHabit
 import hu.unideb.inf.habittracker.ui.theme.HabitTrackerTheme
 
 val sampleHabits = listOf(
@@ -23,7 +28,8 @@ val sampleHabits = listOf(
 // A képernyő kisebb, újrahasználható komponensekből épül fel.
 @Composable
 fun HabitScreen(modifier: Modifier = Modifier) {
-    val habits = sampleHabits
+    // Egyetlen helyen tároljuk az állapotot, így a kártyák és az összesítő mindig egyeznek.
+    var habits by remember { mutableStateOf(sampleHabits) }
 
     Column(
         modifier = modifier.padding(16.dp),
@@ -43,7 +49,10 @@ fun HabitScreen(modifier: Modifier = Modifier) {
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // A key alapján a Compose akkor is felismeri az elemet, ha a lista megváltozik.
             items(habits, key = { habit -> habit.id }) { habit ->
-                HabitCard(habit = habit)
+                HabitCard(
+                    habit = habit,
+                    onToggle = { habits = toggleHabit(habits, habit.id) }
+                )
             }
         }
     }
