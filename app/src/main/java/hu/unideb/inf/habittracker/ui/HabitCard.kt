@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,7 +19,17 @@ import hu.unideb.inf.habittracker.ui.theme.HabitTrackerTheme
 // Ha változtatni kell rajta, elég itt módosítani.
 @Composable
 fun HabitCard(habit: Habit, modifier: Modifier = Modifier) {
-    Card(modifier = modifier.fillMaxWidth()) {
+    // A színt is a témából vesszük, így sötét módban is olvasható marad.
+    val containerColor = if (habit.isDone) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant
+    }
+
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = containerColor)
+    ) {
         // A Row egymás mellé rendezi az elemeit.
         Row(
             modifier = Modifier.padding(16.dp),
@@ -40,5 +51,21 @@ fun HabitCard(habit: Habit, modifier: Modifier = Modifier) {
 fun HabitCardPreview() {
     HabitTrackerTheme {
         HabitCard(habit = Habit(name = "Olvass 20 percet", isDone = false))
+    }
+}
+
+@Preview
+@Composable
+fun HabitCardDonePreview() {
+    HabitTrackerTheme {
+        HabitCard(habit = Habit(name = "Olvass 20 percet", isDone = true))
+    }
+}
+
+@Preview
+@Composable
+fun HabitCardDarkPreview() {
+    HabitTrackerTheme(darkTheme = true) {
+        HabitCard(habit = Habit(name = "Olvass 20 percet", isDone = true))
     }
 }
