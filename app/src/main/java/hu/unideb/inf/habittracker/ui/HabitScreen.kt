@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.unideb.inf.habittracker.Habit
+import hu.unideb.inf.habittracker.addHabit
 import hu.unideb.inf.habittracker.toggleHabit
 import hu.unideb.inf.habittracker.ui.theme.HabitTrackerTheme
 
@@ -45,6 +46,7 @@ fun HabitScreen(modifier: Modifier = Modifier) {
             doneCount = habits.count { habit -> habit.isDone },
             totalCount = habits.size
         )
+        AddHabitForm(onAdd = { name -> habits = addHabit(habits, name) })
         // A LazyColumn görgethető, és csak a képernyőn látható elemeket rajzolja ki.
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // A key alapján a Compose akkor is felismeri az elemet, ha a lista megváltozik.

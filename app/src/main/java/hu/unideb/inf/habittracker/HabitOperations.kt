@@ -10,3 +10,9 @@ fun toggleHabit(habits: List<Habit>, id: Int): List<Habit> {
         if (habit.id == id) habit.copy(isDone = !habit.isDone) else habit
     }
 }
+
+fun addHabit(habits: List<Habit>, name: String): List<Habit> {
+    // Az új azonosító eggyel nagyobb az eddigi legnagyobbnál. Üres listánál 1 lesz.
+    val lastId = habits.maxOfOrNull { habit -> habit.id } ?: 0
+    return habits + Habit(id = lastId + 1, name = name, isDone = false)
+}
