@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
 }
 
 // A composable függvény a felület egy darabját írja le. A neve nagybetűs főnév.
+// KISS elv: a legegyszerűbb megoldás, ami működik. Egy képernyő, egy oszlop, néhány szöveg.
 @Composable
 fun HabitScreen(modifier: Modifier = Modifier) {
     // A val értéke nem változtatható meg. Alapból mindig val-t használunk.
@@ -46,10 +47,17 @@ fun HabitScreen(modifier: Modifier = Modifier) {
         Text(text = "Szokáskövető", fontSize = 28.sp)
         // Szövegsablon: a $ jel után álló változó értéke bekerül a szövegbe.
         Text(text = "Szia, $userName!")
-        Text(text = water.name)
-        Text(text = reading.name)
-        Text(text = walking.name)
+        Text(text = habitText(water))
+        Text(text = habitText(reading))
+        Text(text = habitText(walking))
     }
+}
+
+// Hagyományos Kotlin függvény: szokást kap, szöveget ad vissza.
+// Kotlinban az if kifejezés, vagyis értéke van, ezért val-ba menthető.
+fun habitText(habit: Habit): String {
+    val mark = if (habit.isDone) "✅" else "⬜"
+    return "$mark ${habit.name}"
 }
 
 @Preview(showBackground = true)
