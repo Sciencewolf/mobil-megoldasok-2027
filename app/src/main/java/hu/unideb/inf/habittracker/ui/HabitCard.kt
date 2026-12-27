@@ -50,7 +50,7 @@ fun HabitCard(habit: Habit, modifier: Modifier = Modifier) {
 @Composable
 fun HabitCardPreview() {
     HabitTrackerTheme {
-        HabitCard(habit = Habit(name = "Olvass 20 percet", isDone = false))
+        HabitCard(habit = Habit(id = 1, name = "Olvass 20 percet", isDone = false))
     }
 }
 
@@ -58,7 +58,7 @@ fun HabitCardPreview() {
 @Composable
 fun HabitCardDonePreview() {
     HabitTrackerTheme {
-        HabitCard(habit = Habit(name = "Olvass 20 percet", isDone = true))
+        HabitCard(habit = Habit(id = 1, name = "Olvass 20 percet", isDone = true))
     }
 }
 
@@ -66,6 +66,6 @@ fun HabitCardDonePreview() {
 @Composable
 fun HabitCardDarkPreview() {
     HabitTrackerTheme(darkTheme = true) {
-        HabitCard(habit = Habit(name = "Olvass 20 percet", isDone = true))
+        HabitCard(habit = Habit(id = 1, name = "Olvass 20 percet", isDone = true))
     }
 }

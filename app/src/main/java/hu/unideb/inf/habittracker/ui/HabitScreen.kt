@@ -3,6 +3,8 @@ package hu.unideb.inf.habittracker.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -12,31 +14,38 @@ import androidx.compose.ui.unit.dp
 import hu.unideb.inf.habittracker.Habit
 import hu.unideb.inf.habittracker.ui.theme.HabitTrackerTheme
 
+val sampleHabits = listOf(
+    Habit(id = 1, name = "Igyál meg 2 liter vizet", isDone = true),
+    Habit(id = 2, name = "Olvass 20 percet", isDone = false),
+    Habit(id = 3, name = "Sétálj egyet", isDone = false)
+)
+
 // A képernyő kisebb, újrahasználható komponensekből épül fel.
 @Composable
 fun HabitScreen(modifier: Modifier = Modifier) {
-    val userName = "Anna"
-
-    val water = Habit(name = "Igyál meg 2 liter vizet", isDone = true)
-    val reading = Habit(name = "Olvass 20 percet", isDone = false)
-    val walking = Habit(name = "Sétálj egyet", isDone = false)
+    val habits = sampleHabits
 
     Column(
         modifier = modifier.padding(16.dp),
         // Egységes, 12 dp-s térköz az elemek között.
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // A betűméretet nem kézzel adjuk meg, hanem a Material 3 téma stílusaiból választunk.
         Text(
             text = "Szokáskövető",
             style = MaterialTheme.typography.headlineMedium
         )
-        Text(text = "Szia, $userName!")
-        // A számokat most még kézzel írjuk be. A 3. órán a listából számoljuk ki őket.
-        SummaryCard(doneCount = 1, totalCount = 3)
-        HabitCard(habit = water)
-        HabitCard(habit = reading)
-        HabitCard(habit = walking)
+        // A számokat a listából számoljuk, így nem térhetnek el a valóságtól.
+        SummaryCard(
+            doneCount = habits.count { habit -> habit.isDone },
+            totalCount = habits.size
+        )
+        // A LazyColumn görgethető, és csak a képernyőn látható elemeket rajzolja ki.
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // A key alapján a Compose akkor is felismeri az elemet, ha a lista megváltozik.
+            items(habits, key = { habit -> habit.id }) { habit ->
+                HabitCard(habit = habit)
+            }
+        }
     }
 }
 
